@@ -103,7 +103,7 @@ export default function CvPreviewModal({
                   Muhire Bagina Christian &mdash; Official CV
                 </h3>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
-                  Kigali, Rwanda &bull; Software Developer &bull; Level 5 TVET
+                  Kigali, Rwanda &bull; AUCA Computer Science &bull; TVET Software Development
                 </p>
               </div>
             </div>
@@ -356,12 +356,21 @@ export default function CvPreviewModal({
                   <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-900 border-b-2 border-black pb-1 mb-3">
                     EDUCATION
                   </h2>
-                  <div className="text-xs sm:text-sm text-neutral-800">
-                    <p className="font-semibold text-black">Lycee Saint Alexandre Sauli De Muhura | Rwanda</p>
-                    <p className="text-neutral-600">Secondary Education &ndash; Software Development (TVET Level 5)</p>
-                    <p className="text-neutral-500 text-xs">
-                      September 2022 – July 2025 &bull; Qualification: High School Diploma &bull; National examination result: 70%
-                    </p>
+                  <div className="space-y-3.5 text-xs sm:text-sm text-neutral-800">
+                    <div>
+                      <p className="font-semibold text-black">Adventist University of Central Africa (AUCA)</p>
+                      <p className="text-neutral-700">Bachelor&apos;s Degree &ndash; Computer Science</p>
+                      <p className="text-neutral-500 text-xs">
+                        Currently Enrolled &bull; Kigali, Rwanda
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-black">Lycee Saint Alexandre Sauli De Muhura</p>
+                      <p className="text-neutral-700">Advanced Level (TVET) &ndash; Software Development</p>
+                      <p className="text-neutral-500 text-xs">
+                        2022 &ndash; 2025 &bull; Level 5 TVET Certificate &bull; National examination result: 70% with honors
+                      </p>
+                    </div>
                   </div>
                 </div>
 

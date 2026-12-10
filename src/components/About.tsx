@@ -134,6 +134,16 @@ export default function About() {
 
   const experienceTimeline = [
     {
+      period: 'Currently Enrolled',
+      title: 'Bachelor’s Degree – Computer Science',
+      role: 'Undergraduate Student',
+      organization: 'Adventist University of Central Africa (AUCA) • Kigali, Rwanda',
+      description:
+        'Currently enrolled and pursuing a Bachelor of Science in Computer Science, deepening expertise in core computing systems, algorithm design, software architecture, data structures, and artificial intelligence.',
+      icon: GraduationCap,
+      highlight: 'Higher Education • In Progress',
+    },
+    {
       period: '2026',
       title: 'EjoLabs Summer Talent Program',
       role: 'Selected Participant & Emerging Tech Fellow',
@@ -164,10 +174,10 @@ export default function About() {
       highlight: 'Networks, Security & AI',
     },
     {
-      period: 'Sept 2022 – July 2025',
-      title: 'Secondary Technical Education — Software Development',
+      period: '2022 – 2025',
+      title: 'Advanced Level (TVET) – Software Development',
       role: 'TVET Level 5 Graduate',
-      organization: 'Lycee Saint Alexandre Sauli De Muhura',
+      organization: 'Lycee Saint Alexandre Sauli De Muhura • Rwanda',
       description:
         'Three years of intensive technical curriculum in software engineering, data structures, algorithms, relational database design, and object-oriented principles. Graduated with 70% in national examinations with honors.',
       icon: GraduationCap,
@@ -264,10 +274,16 @@ export default function About() {
             >
               <div>
                 <p className="text-neutral-600 dark:text-neutral-300 font-normal leading-relaxed">
-                  My journey in tech began with intensive studies in Software Development at
-                  <strong className="text-black dark:text-white"> Lycee Saint Alexandre Sauli De Muhura</strong> (Technical and Vocational
-                  Education and Training &ndash; TVET Level 5, September 2022 – July 2025). There, I built
-                  a strong foundation in data structures, algorithms, relational databases, and full-stack
+                  Currently enrolled and pursuing my Bachelor&apos;s Degree in Computer Science at the{' '}
+                  <strong className="text-black dark:text-white">
+                    Adventist University of Central Africa (AUCA)
+                  </strong>{' '}
+                  in Kigali, Rwanda. My foundational software engineering education was completed at{' '}
+                  <strong className="text-black dark:text-white">
+                    Lycee Saint Alexandre Sauli De Muhura
+                  </strong>{' '}
+                  (Advanced Level TVET &ndash; Software Development, 2022&ndash;2025), where I built
+                  deep technical discipline in data structures, algorithms, relational databases, and full-stack
                   engineering, graduating with top honors in national examinations.
                 </p>
               </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
+import eduPredictImage from '../assets/images/project_edupredict_dashboard_1796932720183.jpg';
 import dreamImage from '../assets/images/project_dream_ict_1793614255508.jpg';
 import asaabeImage from '../assets/images/project_asaabe_cafe_1793614255524.jpg';
 import codevImage from '../assets/images/project_codev_system_1793614255524.jpg';
@@ -16,10 +17,39 @@ export default function Projects() {
 
   const projects: ProjectItem[] = [
     {
+      title: 'EduPredict Rwanda',
+      category: 'AI & Machine Learning Platform',
+      description:
+        'An intelligent educational analytics and responsible machine learning platform for Rwanda. It frames student advising as a 3-class academic standing prediction task, featuring SHAP feature attribution, subgroup fairness auditing, a counterfactual What-If simulator, hyperparameter experimentation, and automated research reporting.',
+      tags: ['Python', 'FastAPI', 'Scikit-learn', 'SHAP', 'React', 'TypeScript'],
+      year: '2026',
+      image: eduPredictImage,
+      link: 'https://edu-predict-6.vercel.app/',
+      githubUrl: 'https://github.com/muhirechristian',
+      problem:
+        'Academic advisors and educational institutions in Rwanda often lack transparent, data-driven tools to identify at-risk students early while verifying that predictive models remain explainable and fair across diverse student subgroups.',
+      technologies: [
+        'React.js',
+        'TypeScript',
+        'Tailwind CSS',
+        'Python & FastAPI',
+        'Scikit-learn',
+        'SHAP Explainability',
+        'Pandas',
+        'Plotly',
+      ],
+      contribution: [
+        'Engineered a reproducible machine learning pipeline framing advising support as a 3-class classification problem over ordered academic standing tiers.',
+        'Built an interactive What-If counterfactual simulator and SHAP attribution dashboard so educators can evaluate baseline vs. intervention outcomes against trained backend models.',
+        'Implemented subgroup fairness auditing, exploratory data analysis (EDA) visualizations, and hyperparameter experimentation labs.',
+        'Connected the React and TypeScript interface to FastAPI endpoints for cohort dataset validation, live model training, prediction logs, and research report generation.',
+      ],
+    },
+    {
       title: 'Dream',
       category: 'Web Application',
       description:
-        'A comprehensive ICT equipment and technology services platform featuring real-time product catalogs, custom quotation requests, and technical service booking in Kigali.',
+        'A commercial ICT equipment and technology services platform for Kigali buyers. Visitors can browse categorized laptops, monitors, and networking hardware, inspect detailed technical specifications, compare pricing in RWF, and submit formal quotation requests or technical service bookings.',
       tags: ['React', 'Tailwind CSS', 'TypeScript', 'Vite'],
       year: '2024',
       image: dreamImage,
@@ -46,7 +76,7 @@ export default function Projects() {
       title: 'Asaabe Cozy Corner',
       category: 'Platform',
       description:
-        'A cosy café and restaurant experience on the shores of Lake Kivu in Karongi, featuring digital menu exploration, online meal ordering, table reservations, and loyalty perks.',
+        'A digital hospitality platform for a lakeside café and restaurant on the shores of Lake Kivu in Karongi. Guests can explore categorized dishes and beverages with allergen notes, place transit pre-orders ahead of arrival, reserve tables, and access customer loyalty perks.',
       tags: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack'],
       year: '2026',
       image: asaabeImage,
@@ -72,7 +102,7 @@ export default function Projects() {
       title: 'Codev Management System',
       category: 'Enterprise System',
       description:
-        'Professional business management and inventory system engineered to streamline warehouse stock tracking, multi-channel sales management, and organizational analytics.',
+        'A full-stack business management and inventory control platform built for growing enterprises. It centralizes real-time warehouse stock tracking, low-stock reorder alerts, multi-channel sales revenue analytics, and supplier order workflows in a unified operational dashboard.',
       tags: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MySQL'],
       year: '2025',
       image: codevImage,
@@ -172,11 +202,11 @@ export default function Projects() {
                   {/* Card Content */}
                   <div className="px-2">
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 dark:text-neutral-500 font-medium">
+                      <span className="text-[10px] tracking-[0.2em] uppercase text-neutral-500 dark:text-neutral-400 font-medium">
                         {project.category}
                       </span>
                       <div className="h-[1px] w-8 bg-neutral-200 dark:bg-neutral-800" />
-                      <span className="text-[10px] uppercase tracking-widest text-neutral-400 dark:text-neutral-500 group-hover:text-black dark:group-hover:text-white transition-colors">
+                      <span className="text-[10px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400 group-hover:text-black dark:group-hover:text-white transition-colors">
                         Case Study &rarr;
                       </span>
                     </div>
@@ -185,7 +215,7 @@ export default function Projects() {
                       {project.title}
                     </h3>
 
-                    <p className="text-neutral-500/90 dark:text-neutral-400 font-normal leading-relaxed text-base mb-6 max-w-md line-clamp-2 uppercase">
+                    <p className="text-neutral-600 dark:text-neutral-300 font-normal leading-relaxed text-sm sm:text-base mb-6">
                       {project.description}
                     </p>
 
@@ -193,7 +223,7 @@ export default function Projects() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-3 py-1 text-[10px] font-medium text-neutral-400 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 rounded-full group-hover:border-neutral-400 dark:group-hover:border-neutral-600 group-hover:text-neutral-600 dark:group-hover:text-neutral-200 transition-colors duration-300"
+                          className="px-3 py-1 text-[10px] font-medium text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 rounded-full group-hover:border-neutral-400 dark:group-hover:border-neutral-600 group-hover:text-neutral-700 dark:group-hover:text-neutral-200 transition-colors duration-300"
                         >
                           {tag}
                         </span>

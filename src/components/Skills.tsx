@@ -58,14 +58,31 @@ export default function Skills() {
       description: 'Accredited international qualification covering foundational machine learning algorithms, deep neural network concepts, probabilistic modeling, and real-world AI applications.',
     },
     {
+      id: 'auca-cs',
+      name: 'BSc Computer Science (Enrolled)',
+      issuer: 'Adventist University of Central Africa (AUCA)',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
+      issueDate: 'Currently Enrolled',
+      credentialId: 'AUCA-CS-KGL',
+      certLink: 'https://auca.ac.rw/',
+      skills: [
+        'Computer Science Foundations',
+        'Algorithms & Computation',
+        'Systems Architecture',
+        'Software Engineering',
+        'Artificial Intelligence',
+      ],
+      description: 'Bachelor’s Degree in Computer Science at the Adventist University of Central Africa (AUCA) in Kigali, Rwanda. Currently enrolled.',
+    },
+    {
       id: 'tvet-software',
-      name: 'Secondary Education – Software Development',
+      name: 'Advanced Level (TVET) – Software Development',
       issuer: 'Lycee Saint Alexandre Sauli De Muhura | TVET Level 5',
       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
-      issueDate: 'July 2025',
+      issueDate: '2022 – 2025',
       credentialId: 'TVET-L5-MUHURA-2025',
       skills: ['Full-Stack Systems', 'Relational Databases (MySQL, PostgreSQL)', 'API Architecture', 'OOP Principles', 'Software Lifecycle'],
-      description: 'Secondary Education in Software Development (Sept 2022 – July 2025) at Lycee Saint Alexandre Sauli De Muhura. Graduated with 70% in national examinations with honors.',
+      description: 'Advanced Level (TVET) in Software Development (2022 – 2025) at Lycee Saint Alexandre Sauli De Muhura. Graduated with 70% in national examinations with honors.',
     },
     {
       id: 'ejolabs-fellow',
@@ -315,7 +332,7 @@ export default function Skills() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-l border-t hairline">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-0 border-l border-t hairline">
               {certificates.map((cert) => (
                 <button
                   key={cert.name}
