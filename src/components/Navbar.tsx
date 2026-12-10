@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sun, Moon, Download } from 'lucide-react';
+import { Sun, Moon, FileText } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.tsx';
 
-export default function Navbar() {
+interface NavbarProps {
+  onOpenResume?: () => void;
+}
+
+export default function Navbar({ onOpenResume }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -130,16 +134,16 @@ export default function Navbar() {
               </a>
             ))}
 
-            {/* Recruiter Resume Download */}
-            <a
-              href="/Muhire_Bagina_Christian_CV.pdf"
-              download="Muhire_Bagina_Christian_CV.pdf"
+            {/* Recruiter Resume Preview & Download */}
+            <button
+              type="button"
+              onClick={onOpenResume}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 hover:text-black dark:text-neutral-200 dark:hover:text-white transition-colors duration-200 cursor-pointer"
-              title="Download Official CV (PDF)"
+              title="Preview & Download Official CV (PDF)"
             >
-              <Download className="w-3.5 h-3.5" />
+              <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
-            </a>
+            </button>
 
             {/* Desktop Theme Toggle Button */}
             <button
@@ -253,19 +257,21 @@ export default function Navbar() {
                 </motion.a>
               ))}
 
-              <motion.a
-                href="/Muhire_Bagina_Christian_CV.pdf"
-                download="Muhire_Bagina_Christian_CV.pdf"
+              <motion.button
+                type="button"
                 className="inline-flex items-center gap-2 text-xl font-normal text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer tracking-tight"
                 custom={navLinks.length}
                 initial="closed"
                 animate="open"
                 variants={itemVariants}
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  setIsOpen(false);
+                  setTimeout(() => onOpenResume?.(), 200);
+                }}
               >
-                <Download className="w-4 h-4" />
-                <span>Download Resume (PDF)</span>
-              </motion.a>
+                <FileText className="w-4 h-4" />
+                <span>Resume / CV</span>
+              </motion.button>
 
               <motion.a
                 href="#contact"

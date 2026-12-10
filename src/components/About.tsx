@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import CvPreviewModal from './CvPreviewModal.tsx';
+import { CV_PDF_PATH, downloadCvPdf } from '../utils/cvPdf.ts';
 
 interface WordSpanProps {
   children: React.ReactNode;
@@ -55,30 +56,17 @@ function TextReveal({
   );
 }
 
-export default function About() {
+interface AboutProps {
+  onOpenPreview?: () => void;
+}
+
+export default function About({ onOpenPreview }: AboutProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [showCvModal, setShowCvModal] = useState(false);
-  const cvFilePath = '/Muhire_Bagina_Christian_CV.pdf';
-  const cvFallbackPath = '/assets/aistudio/Muhire_Bagina_Christian5CV_a0cd1b7f.pdf';
 
   const handleDownloadCv = async (e: React.MouseEvent) => {
     e.preventDefault();
-    try {
-      const targetPath = cvFilePath;
-      const response = await fetch(targetPath);
-      if (!response.ok) throw new Error('Primary not reachable');
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.download = 'Muhire_Bagina_Christian_CV.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
-    } catch {
-      window.open(cvFallbackPath, '_blank');
-    }
+    await downloadCvPdf();
   };
 
   const { scrollYProgress } = useScroll({
@@ -486,7 +474,7 @@ export default function About() {
               {/* In-Browser Preview Button */}
               <button
                 type="button"
-                onClick={() => setShowCvModal(true)}
+                onClick={() => (onOpenPreview ? onOpenPreview() : setShowCvModal(true))}
                 className="inline-flex items-center gap-2 px-6 py-4 rounded-full border hairline text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-black dark:hover:border-white bg-white dark:bg-neutral-900 transition-all duration-300 cursor-pointer"
               >
                 <Eye className="w-4 h-4" />
@@ -497,12 +485,14 @@ export default function About() {
         </motion.div>
       </div>
 
-      {/* CV Interactive Preview Modal */}
-      <CvPreviewModal
-        isOpen={showCvModal}
-        onClose={() => setShowCvModal(false)}
-        pdfUrl={cvFilePath}
-      />
+      {/* Fallback Local CV Interactive Preview Modal if not managed by App */}
+      {!onOpenPreview && (
+        <CvPreviewModal
+          isOpen={showCvModal}
+          onClose={() => setShowCvModal(false)}
+          pdfUrl={CV_PDF_PATH}
+        />
+      )}
     </section>
   );
 }
